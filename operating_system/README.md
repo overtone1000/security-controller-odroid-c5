@@ -8,6 +8,8 @@ https://wiki.odroid.com/odroid-c5/os_images/ubuntu/ubuntu
 
 The server version is adequate.
 
+Can decompress image file with `unxz IMAGE_FILE.img.xz`
+
 ## Flashing
 
 `lsblk` is helpful to find the output device.
