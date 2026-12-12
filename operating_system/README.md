@@ -12,11 +12,11 @@ Can decompress image file with `unxz IMAGE_FILE.img.xz`
 
 ## Flashing
 
-`lsblk` is helpful to find the output device.
+`lsblk` is helpful to find the storage device.
 
 ```
 IMAGE=imagefile.img
-DEVICE=/dev/target_device
+DEVICE=/dev/storage_device
 ```
 
 ```
@@ -25,11 +25,34 @@ sudo dd if=$IMAGE of=$DEVICE bs=1M oflag=dsync status="progress"
 
 ## Access
 
-Attach device to board, connect to ethernet, and boot up
+Attach storage device to board, connect to ethernet, and boot up
+
+Couldn't access via ssh initially. Had to reboot more than once (forums say only once is required), but then ssh started working. Even still, ssh was not configured for the default user, and a monitor and keyboard were necessary.
 
 Default credentials are "odroid:odroid"
 
 ## Configuration
 
-1. Add sudo user with ssh keys:
+### User Addition
 
+First, temporarily enable password authenticatin for ssh
+```
+sudo grep -rn "PasswordAuthentication" /etc/ssh/
+```
+
+Uncomment the line and enable. `PasswordAuthentication yes`
+
+```
+USERNAME=your_username
+sudo adduser $USERNAME
+sudo usermod -aG sudo $USERNAME
+sudo mkdir -p /home/$USERNAME/.ssh
+sudo chown tyler:tyler .ssh
+```
+
+Now, use ssh to copy a public key
+Add public ssh key
+```
+ODROID_IP=ip_address_of_odroid
+ssh-copy-id -i ~/.ssh/id_ed25519.pub USERNAME@ODROID_IP
+```
