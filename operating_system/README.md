@@ -56,3 +56,12 @@ Add public ssh key
 ODROID_IP=ip_address_of_odroid
 ssh-copy-id -i ~/.ssh/id_ed25519.pub USERNAME@ODROID_IP
 ```
+
+### Nix Package Manager
+https://nixos.org/download/
+
+```
+curl --proto '=https' --tlsv1.2 -L https://nixos.org/nix/install | sh -s -- --daemon
+```
+
+Configure to trust build key. `sudo nano /etc/nix/nix.conf` and add `extra-trusted-public-keys=$CONTENTS_OF_PUBLIC_SIGNING_KEY`
