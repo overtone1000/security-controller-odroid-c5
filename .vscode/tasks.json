@@ -7,12 +7,12 @@
             "type": "shell",
             "command": "cargo run",
             "group": "build",
-            "label": "Run Core in Dev Mode",
+            "label": "Run Backend in Dev Mode",
             "problemMatcher": [
                 "$rustc"
             ],
             "options": {
-                "cwd":"software/core",
+                "cwd":"software/backend",
                 "env": {
                 }
             }

@@ -10,7 +10,7 @@ SSH_DEST=$DEV_USER@$SERVER_IP
 XGD_RUNTIME_DIR=/run/user/2000
 PULSE_SERVER=unix:/run/user/2000/pulse/native
 LINK_DIRECTORY=/kiosk
-LINK_NAME=security-controller-core
+LINK_NAME=security-controller-backend
 ENVIRONMENT_DIRECTORY=/kiosk/faux-show-environment
 ENVIRONMENT_FILE=$ENVIRONMENT_DIRECTORY/.env
 WEB_DIRECTORY=/var/www/internal
@@ -25,4 +25,4 @@ rsync  --rsync-path="sudo rsync" --verbose --recursive --progress --delete softw
 
 #Restart services
 echo Restarting services
-ssh -t $SSH_DEST "sudo systemctl restart security-controller-core cage-tty1"
+ssh -t $SSH_DEST "sudo systemctl restart security-controller-backend"
