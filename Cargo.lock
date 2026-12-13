@@ -178,6 +178,11 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "9e9de72ce2ad1f90dc62fa25f0f430ef85eb4b0d8fa0be4f30373bc40a21d28e"
 
 [[package]]
+name = "devices"
+version = "0.1.0"
+source = "git+file:///home/tyler/repos/trm-rust-libs#71f537515ed41fe25d5bbf158ffcda140869e108"
+
+[[package]]
 name = "displaydoc"
 version = "0.2.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -344,7 +349,7 @@ dependencies = [
 [[package]]
 name = "has-mqtt"
 version = "0.1.0"
-source = "git+file:///home/tyler/repos/trm-rust-libs#e5710b6e78c0aead2d7d9286b00c4b9991e795ba"
+source = "git+file:///home/tyler/repos/trm-rust-libs#71f537515ed41fe25d5bbf158ffcda140869e108"
 dependencies = [
  "bytes",
  "rumqttc",
@@ -446,7 +451,7 @@ dependencies = [
 [[package]]
 name = "hyper-services"
 version = "0.1.1"
-source = "git+file:///home/tyler/repos/trm-rust-libs#e5710b6e78c0aead2d7d9286b00c4b9991e795ba"
+source = "git+file:///home/tyler/repos/trm-rust-libs#71f537515ed41fe25d5bbf158ffcda140869e108"
 dependencies = [
  "base64",
  "futures-util",
@@ -884,6 +889,7 @@ checksum = "94143f37725109f92c262ed2cf5e59bce7498c01bcc1502d7b9afe439a4e9f49"
 name = "security-controller-backend"
 version = "0.1.0"
 dependencies = [
+ "devices",
  "futures-util",
  "has-mqtt",
  "hyper",
